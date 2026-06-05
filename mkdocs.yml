@@ -1,0 +1,19 @@
+site_name: Doc2Data Manuals
+
+theme:
+  name: material
+  language: pt
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/image-zoom.js
+
+nav:
+  - Início: index.md
+  - Manual Geral: manual_utilizador_geral.md
+  - Doc2Data: manual_utilizador_doc2data.md
+  - Prescrições: manual_utilizador_presc.md
+  - Concursos: manual_utilizador_conc.md
+  - Relatórios: manual_utilizador_relat.md
