@@ -50,7 +50,7 @@
 
 ## 2. Introdução do Módulo
 
-O módulo Prescrições processa PDFs de prescrições, extrai produtos e descrições técnicas, permite revisão manual, pesquisa correspondências no Primavera e prepara o documento final.
+O módulo Prescrições processa PDFs de prescrições, extrai produtos e descrições técnicas, permite revisão manual, pesquisa correspondências no ERP e prepara o documento final.
 
 ## 3. Objetivo Funcional
 
@@ -60,11 +60,11 @@ O módulo Prescrições processa PDFs de prescrições, extrai produtos e descri
 
 - Corrigir dados OCR/manual.
 
-- Consultar sugestões Primavera.
+- Consultar sugestões ERP.
 
 - Guardar grupos de artigos.
 
-- Preparar Documento Primavera.
+- Preparar Documento ERP.
 
 - Gerar documento final quando autorizado.
 
@@ -74,9 +74,9 @@ O módulo Prescrições processa PDFs de prescrições, extrai produtos e descri
 Importar documento
   -> Rever itens
   -> Corrigir campos
-  -> Ver correspondência histórica Primavera
+  -> Ver correspondência histórica ERP
   -> Guardar grupos
-  -> Documento Primavera
+  -> Documento ERP
   -> Gerar
 
 ```
@@ -92,10 +92,10 @@ Importar documento
 | Importar documento | Carrega a prescrição, mostra o preview e executa a extração/parsing/OCR no mesmo fluxo. |
 | Preview com seleção | Permite recolher texto de área selecionada, copiar para a área de transferência ou preencher Código/Descrição/Descrição específica. |
 | Grelha editável | Corrige códigos, designações e descrições. |
-| Correspondência Primavera | Procura correspondência automática apenas no histórico de documentos Primavera já feitos. |
+| Correspondência ERP | Procura correspondência automática apenas no histórico de documentos ERP já feitos. |
 | Agrupamento | Guarda grupos de artigos no documento final. |
 | Exportação | CSV/XLSX. |
-| Documento Primavera | Grelha final para geração. |
+| Documento ERP | Grelha final para geração. |
 
 **Figura 2 - Estados e mensagens operacionais**
 
@@ -119,7 +119,7 @@ Importar documento
 
 ![Grelha de itens extraídos](screenshots/presc/presc-extracted-items.png)
 
-Documento Primavera:
+Documento ERP:
 
 | Campo | Regra |
 | --- | --- |
@@ -128,9 +128,9 @@ Documento Primavera:
 | Qtd | Obrigatória quando há artigo. |
 | Preço | Não pode ser negativo. |
 
-**Figura 5 - Pré-visualização do Documento Primavera**
+**Figura 5 - Pré-visualização do Documento ERP**
 
-![Pré-visualização do Documento Primavera](screenshots/presc/presc-erp-document-preview.png)
+![Pré-visualização do Documento ERP](screenshots/presc/presc-erp-document-preview.png)
 
 ## 7. Regras de Validação
 
@@ -158,14 +158,14 @@ Documento Primavera:
 | --- | --- |
 | R1 | A extração deve ser sempre revista. |
 | R2 | Texto OCR duvidoso deve ser corrigido antes da correspondência. |
-| R3 | Correspondência automática Primavera depende da comparação entre a Descrição Específica atual e descrições específicas históricas de documentos Primavera já feitos. |
+| R3 | Correspondência automática ERP depende da comparação entre a Descrição Específica atual e descrições específicas históricas de documentos ERP já feitos. |
 | R4 | Grupos só devem ser guardados depois de validar artigo e preço. |
 | R5 | Descrições longas podem ser divididas em blocos. |
-| R6 | Geração depende de Primavera configurado e validações sem erros. |
+| R6 | Geração depende de ERP configurado e validações sem erros. |
 
-### 8.1 Confiança do histórico Primavera
+### 8.1 Confiança do histórico ERP
 
-A percentagem apresentada no histórico Primavera representa o grau de confiança da correspondência entre a descrição extraída da prescrição atual e uma descrição encontrada em documentos anteriores no Primavera.
+A percentagem apresentada no histórico ERP representa o grau de confiança da correspondência entre a descrição extraída da prescrição atual e uma descrição encontrada em documentos anteriores no ERP.
 
 Esta percentagem não significa que essa percentagem exata de palavras seja igual. Também não representa uma garantia absoluta de que o artigo é o mesmo. Trata-se de uma pontuação calculada pelo sistema com base em vários sinais técnicos.
 
@@ -181,7 +181,7 @@ Nas Prescrições, a correspondência automática depende principalmente de:
 
 - prefixo técnico.
 
-O Código ISO pode ajudar como informação complementar quando existe no histórico, mas não substitui a comparação da Descrição Específica. A sugestão automática não usa o catálogo Primavera como fallback principal.
+O Código ISO pode ajudar como informação complementar quando existe no histórico, mas não substitui a comparação da Descrição Específica. A sugestão automática não usa o catálogo ERP como fallback principal.
 
 Palavras fracas como `de`, `da`, `do`, `com`, `para`, `em`, `e` e `ou` são ignoradas na comparação principal para que a confiança seja guiada por termos técnicos.
 
@@ -208,17 +208,17 @@ Cama hospitalar articulada elétrica.
 
 O sistema reconhece que existe semelhança, porque o início e alguns termos técnicos coincidem. No entanto, o histórico não cobre toda a descrição original. Por isso, a sugestão pode aparecer como aproximação, mas a confiança deve ficar limitada pela cobertura real da descrição.
 
-Se não existir uma correspondência histórica suficientemente segura, o módulo mostra a indicação `Sem correspondência histórica Primavera suficientemente segura.` e não sugere automaticamente artigos do catálogo. O catálogo continua disponível como apoio manual para pesquisar/adicionar artigos quando o utilizador decide fazê-lo.
+Se não existir uma correspondência histórica suficientemente segura, o módulo mostra a indicação `Sem correspondência histórica ERP suficientemente segura.` e não sugere automaticamente artigos do catálogo. O catálogo continua disponível como apoio manual para pesquisar/adicionar artigos quando o utilizador decide fazê-lo.
 
-No detalhe da correspondência, a tabela apresenta os artigos usados no documento histórico. O campo **Características** mostra, abaixo da tabela, as características técnicas dos artigos quando estas existem no Primavera. As características são comparadas visualmente com a Descrição Específica atual: termos coincidentes aparecem a verde e termos não encontrados aparecem a vermelho. Quando há vários artigos com características, os blocos ficam separados por uma linha para distinguir o fim de cada artigo.
+No detalhe da correspondência, a tabela apresenta os artigos usados no documento histórico. O campo **Características** mostra, abaixo da tabela, as características técnicas dos artigos quando estas existem no ERP. As características são comparadas visualmente com a Descrição Específica atual: termos coincidentes aparecem a verde e termos não encontrados aparecem a vermelho. Quando há vários artigos com características, os blocos ficam separados por uma linha para distinguir o fim de cada artigo.
 
-**Figura 6 - Correspondência Primavera**
+**Figura 6 - Correspondência ERP**
 
-![Correspondência Primavera](screenshots/presc/presc-matching.png)
+![Correspondência ERP](screenshots/presc/presc-matching.png)
 
-**Figura 7 - Lista de correspondências Primavera**
+**Figura 7 - Lista de correspondências ERP**
 
-![Lista de correspondências Primavera](screenshots/presc/presc-matching-list-overview.png)
+![Lista de correspondências ERP](screenshots/presc/presc-matching-list-overview.png)
 
 **Figura 8 - Detalhe expandido da correspondência**
 
@@ -232,9 +232,9 @@ No detalhe da correspondência, a tabela apresenta os artigos usados no document
 
 - Numeração automática de linhas.
 
-- Limpeza de campos Primavera quando a linha é editada.
+- Limpeza de campos ERP quando a linha é editada.
 
-- Pesquisa de sugestões históricas no Primavera.
+- Pesquisa de sugestões históricas no ERP.
 
 - Agrupamento por marca/modelo quando configurado.
 
@@ -258,7 +258,7 @@ No detalhe da correspondência, a tabela apresenta os artigos usados no document
 | Código em falta | OCR falhou ou documento incompleto. | Preencher manualmente. |
 | Sem correspondência histórica | Histórico sem confiança suficiente. | Pesquisar catálogo manualmente ou inserir artigo manualmente. |
 | Linha final sem quantidade | Campo obrigatório em falta. | Preencher quantidade. |
-| Documento já existe | Número repetido no Primavera. | Confirmar substituição ou alterar. |
+| Documento já existe | Número repetido no ERP. | Confirmar substituição ou alterar. |
 
 **Figura 11 - Confirmação de substituição de documento**
 
@@ -268,7 +268,7 @@ No detalhe da correspondência, a tabela apresenta os artigos usados no document
 
 | Tipo | Exemplo | Ação |
 | --- | --- | --- |
-| Informação | Linha gravada em Documento Primavera. | Prosseguir. |
+| Informação | Linha gravada em Documento ERP. | Prosseguir. |
 | Aviso | Seleciona primeiro um item extraído. | Escolher linha. |
 | Erro | Falha ao estruturar dados. | Rever PDF/OCR. |
 | Confirmação | Documento já existe. | Confirmar só se aplicável. |
@@ -289,7 +289,7 @@ No detalhe da correspondência, a tabela apresenta os artigos usados no document
 
 1. Guardar grupo.
 
-1. Gerar Documento Primavera.
+1. Gerar Documento ERP.
 
 ### 12.2 Item não extraído
 
@@ -301,9 +301,9 @@ No detalhe da correspondência, a tabela apresenta os artigos usados no document
 
 1. Guardar grupo.
 
-**Figura 13 - Documento Primavera gerado**
+**Figura 13 - Documento ERP gerado**
 
-![Documento Primavera gerado](screenshots/presc/presc-erp-document-generated.png)
+![Documento ERP gerado](screenshots/presc/presc-erp-document-generated.png)
 
 ## 13. Passo a Passo Detalhado
 
@@ -327,7 +327,7 @@ No detalhe da correspondência, a tabela apresenta os artigos usados no document
 
 1. Guardar grupos.
 
-1. Rever Documento Primavera.
+1. Rever Documento ERP.
 
 1. Validar ligação.
 
@@ -343,7 +343,7 @@ No detalhe da correspondência, a tabela apresenta os artigos usados no document
 
 - Não gerar com linhas incompletas.
 
-- Validar Primavera antes do passo final.
+- Validar ERP antes do passo final.
 
 ## 15. Cenários de Utilização
 
@@ -360,9 +360,9 @@ No detalhe da correspondência, a tabela apresenta os artigos usados no document
 
 Sim. Depois deve atualizar correspondência.
 
-### Posso gerar sem Primavera?
+### Posso gerar sem ERP?
 
-A geração automática exige Primavera. Sem ligação, pode rever/exportar conforme configuração.
+A geração automática exige ERP. Sem ligação, pode rever/exportar conforme configuração.
 
 ### O que acontece às descrições longas?
 

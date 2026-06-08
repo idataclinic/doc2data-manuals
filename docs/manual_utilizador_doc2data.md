@@ -285,4 +285,4 @@ Não para abrir. Internet só é necessária para serviços externos como OCR cl
 | Módulo dá erro ao abrir | Configuração inválida. | Validar `cliente.json`, `manifest.json`, `mappings.json` e `regras.yaml`. |
 | Módulo não aparece | Não está ativo no perfil do cliente. | Rever `modulos_ativos`. |
 | Logotipo não aparece | Asset ausente. | Validar pasta `assets`. |
-| Plataforma abre mas ERP falha | Problema não é da plataforma, é do módulo/integração. | Executar diagnóstico Primavera. |
+| Plataforma abre mas ERP falha | Problema não é da plataforma, é do módulo/integração. | Executar diagnóstico ERP. |

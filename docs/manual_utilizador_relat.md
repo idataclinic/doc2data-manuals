@@ -50,7 +50,7 @@
 
 ## 2. Introdução do Módulo
 
-O módulo Relatórios de Avaliação trata relatórios e OrderForms associadas. Extrai contexto do relatório, lê artigos da OrderForm, permite revisão operacional e prepara a geração de Documento Primavera.
+O módulo Relatórios de Avaliação trata relatórios e OrderForms associadas. Extrai contexto do relatório, lê artigos da OrderForm, permite revisão operacional e prepara a geração de Documento ERP.
 
 ## 3. Objetivo Funcional
 
@@ -64,7 +64,7 @@ O módulo Relatórios de Avaliação trata relatórios e OrderForms associadas. 
 
 - Selecionar linhas válidas.
 
-- Integrar/preparar Documento Primavera.
+- Integrar/preparar Documento ERP.
 
 - Gerar documento quando a ligação ERP está válida.
 
@@ -77,7 +77,7 @@ Importar Relatório
   -> Extrair artigos
   -> Rever grelha
   -> Selecionar/Integrar
-  -> Documento Primavera
+  -> Documento ERP
   -> Gerar
 
 ```
@@ -92,9 +92,9 @@ Importar Relatório
 | Extrair | Lê artigos da OrderForm. |
 | Grelha editável | Permite corrigir artigo, descrição, PVP2, marca e modelo. |
 | Seleção | Permite marcar linhas a considerar. |
-| Integrar | Prepara dados para Documento Primavera. |
+| Integrar | Prepara dados para Documento ERP. |
 | Exportação | CSV/XLSX. |
-| Geração Primavera | Cria documento final quando configurado. |
+| Geração ERP | Cria documento final quando configurado. |
 
 ## 6. Campos e Formulários
 
@@ -109,7 +109,7 @@ Importar Relatório
 | Modelo | Recomendado | Agrupamento/correspondência. |
 | Página | Recomendado | Origem da linha. |
 
-Documento Primavera:
+Documento ERP:
 
 | Campo | Regra |
 | --- | --- |
@@ -135,7 +135,7 @@ Documento Primavera:
 
 - Preço não pode ser negativo.
 
-- PVP2 e preços vindos da OrderForm ou do Primavera devem usar a regra central de normalização monetária, aceitando ponto de milhar, vírgula decimal, símbolo de euro e espaços.
+- PVP2 e preços vindos da OrderForm ou do ERP devem usar a regra central de normalização monetária, aceitando ponto de milhar, vírgula decimal, símbolo de euro e espaços.
 
 - Valores apresentados ou gravados devem manter duas casas decimais.
 
@@ -149,12 +149,12 @@ Documento Primavera:
 | R2 | O relatório deve ser importado antes da preparação final. |
 | R3 | A extração da OrderForm exige revisão humana. |
 | R4 | Linhas incompletas não devem ser integradas. |
-| R5 | Geração Primavera depende de validação e ligação ERP. |
+| R5 | Geração ERP depende de validação e ligação ERP. |
 | R6 | Documento existente exige confirmação quando configurado. |
 
 ### 8.1 Confiança e correspondência histórica
 
-A percentagem apresentada no histórico Primavera representa o grau de confiança da correspondência entre a informação extraída do relatório/OrderForm atual e dados encontrados em documentos anteriores no Primavera.
+A percentagem apresentada no histórico ERP representa o grau de confiança da correspondência entre a informação extraída do relatório/OrderForm atual e dados encontrados em documentos anteriores no ERP.
 
 Esta percentagem não significa que essa percentagem exata de palavras seja igual. Também não representa uma garantia absoluta de que o artigo é o mesmo. Trata-se de uma pontuação calculada pelo sistema com base em vários sinais técnicos.
 
@@ -197,11 +197,11 @@ O resumo apresentado em correspondência deve privilegiar diagnóstico curto, po
 
 A marca e o modelo selecionados no topo do módulo são os valores usados para trabalhar a integração e a pesquisa histórica. Se o utilizador escolher outro modelo disponível, esse modelo passa a ser a referência para a integração.
 
-Quando os artigos não têm características registadas no Primavera, o campo de características deve ficar vazio e pode indicar `Artigos sem características no Primavera`. A descrição completa vinda do histórico pode ser consultada separadamente e só deve ser usada nas características quando o utilizador escolher explicitamente `Usar descrição do histórico`.
+Quando os artigos não têm características registadas no ERP, o campo de características deve ficar vazio e pode indicar `Artigos sem características no ERP`. A descrição completa vinda do histórico pode ser consultada separadamente e só deve ser usada nas características quando o utilizador escolher explicitamente `Usar descrição do histórico`.
 
-Quando existe uma característica Primavera real para comparar, a comparação visual pode destacar diferenças. Quando não existe característica e o sistema apenas apresenta a descrição completa do histórico, essa área deve ser tratada como texto informativo, sem vermelho/verde de comparação.
+Quando existe uma característica ERP real para comparar, a comparação visual pode destacar diferenças. Quando não existe característica e o sistema apenas apresenta a descrição completa do histórico, essa área deve ser tratada como texto informativo, sem vermelho/verde de comparação.
 
-Quando o módulo recorre ao histórico Primavera central como fallback textual, pode beneficiar também da comparação por tokens técnicos iguais, tokens em falta, tokens extra, sequência técnica, ordem geral e prefixo técnico. A fórmula textual de referência é `Score = 100 x (M + S + P) / (M + S + P + 1.2F + 0.5E) x O`, mas esta regra não substitui a regra própria dos Relatórios.
+Quando o módulo recorre ao histórico ERP central como fallback textual, pode beneficiar também da comparação por tokens técnicos iguais, tokens em falta, tokens extra, sequência técnica, ordem geral e prefixo técnico. A fórmula textual de referência é `Score = 100 x (M + S + P) / (M + S + P + 1.2F + 0.5E) x O`, mas esta regra não substitui a regra própria dos Relatórios.
 
 ## 9. Processos Automáticos
 
@@ -217,11 +217,11 @@ Quando o módulo recorre ao histórico Primavera central como fallback textual, 
 
 - Aplicação da marca/modelo selecionados como referência da integração.
 
-- Sugestões Primavera por artigo e descrição.
+- Sugestões ERP por artigo e descrição.
 
 - Contagem independente de artigos por sugestão histórica.
 
-- Separação entre características Primavera e descrição completa do histórico.
+- Separação entre características ERP e descrição completa do histórico.
 
 - Consulta de próximo número documental.
 
@@ -236,7 +236,7 @@ Quando o módulo recorre ao histórico Primavera central como fallback textual, 
 | Extração sem itens | OCR/estrutura insuficiente. | Validar OCR ou corrigir manualmente. |
 | Linha sem artigo | Código não reconhecido. | Preencher ou remover linha. |
 | Não há linhas válidas | Seleção/grelha incompleta. | Rever e selecionar linhas. |
-| Erro Primavera | SQL/ODBC/credenciais. | Executar diagnóstico. |
+| Erro ERP | SQL/ODBC/credenciais. | Executar diagnóstico. |
 
 ## 11. Notificações
 
@@ -297,7 +297,7 @@ Quando o módulo recorre ao histórico Primavera central como fallback textual, 
 
 1. Clicar em `Integrar`.
 
-1. Rever Documento Primavera.
+1. Rever Documento ERP.
 
 1. Validar ligação.
 
@@ -332,11 +332,11 @@ Não é recomendado, porque o relatório dá contexto ao processo.
 
 ### O que é PVP2?
 
-É o valor/preço associado ao artigo conforme fonte ou Primavera.
+É o valor/preço associado ao artigo conforme fonte ou ERP.
 
-### O que acontece se os artigos não tiverem características no Primavera?
+### O que acontece se os artigos não tiverem características no ERP?
 
-O campo de características fica vazio e pode mostrar a indicação `Artigos sem características no Primavera`. A descrição completa do histórico não é aplicada automaticamente; só é usada se o utilizador escolher essa opção.
+O campo de características fica vazio e pode mostrar a indicação `Artigos sem características no ERP`. A descrição completa do histórico não é aplicada automaticamente; só é usada se o utilizador escolher essa opção.
 
 ### Posso remover linhas?
 
@@ -349,6 +349,6 @@ Sim, quando não pertencem ao processo ou são ruído de extração.
 | Contexto não foi extraído | Preencher manualmente ou validar PDF. |
 | OrderForm não gera itens | Validar OCR e qualidade. |
 | Integração bloqueada | Confirmar seleção e artigo. |
-| Primavera indisponível | Validar ODBC, SQL e credenciais. |
+| ERP indisponível | Validar ODBC, SQL e credenciais. |
 
 **Prints sugeridos:** `docs/screenshots/relat/relat-upload.png`, `docs/screenshots/relat/relat-extraction.png`, `docs/screenshots/relat/relat-erp-document.png`.

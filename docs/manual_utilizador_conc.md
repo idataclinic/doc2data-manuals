@@ -46,7 +46,7 @@
 | Figura 2 | Visão geral do separador Documento | 6.1 |
 | Figura 3 | Visão geral do separador Assistente de Extração | 6.2 |
 | Figura 4 | Visão geral do separador Lotes | 6.3 |
-| Figura 5 | Visão geral do separador Documento Primavera | 6.4 |
+| Figura 5 | Visão geral do separador Documento ERP | 6.4 |
 | Figura 6 | Início do processo de análise do concurso público | 7.1 |
 | Figura 7 | Pré-visualização do documento analisado | 7.2 |
 | Figura 8 | Tabela principal de itens extraídos | 7.3 |
@@ -70,13 +70,13 @@ O módulo **Concursos Públicos** do **Doc2Data** foi desenvolvido para transfor
 
 A partir de PDFs pesquisáveis ou documentos digitalizados, o módulo permite identificar automaticamente informação relevante, como lotes, subitens, designações, descrições, quantidades, preços unitários e valores totais.
 
-Depois da extração, os dados são apresentados numa grelha de revisão, onde podem ser validados, corrigidos e completados antes de avançarem para a **Gestão de Lotes** e para a preparação do **Documento Primavera**.
+Depois da extração, os dados são apresentados numa grelha de revisão, onde podem ser validados, corrigidos e completados antes de avançarem para a **Gestão de Lotes** e para a preparação do **Documento ERP**.
 
-O módulo combina extração automática, OCR, Assistente de Extração, revisão manual, validações de preços e integração com catálogo/histórico Primavera, garantindo maior controlo sobre a passagem do documento original para dados estruturados e utilizáveis.
+O módulo combina extração automática, OCR, Assistente de Extração, revisão manual, validações de preços e integração com catálogo/histórico ERP, garantindo maior controlo sobre a passagem do documento original para dados estruturados e utilizáveis.
 
 ## 2. Objetivo Funcional
 
-O objetivo funcional do módulo é apoiar o utilizador em todo o processo de tratamento documental de concursos públicos, desde a análise inicial do PDF até à preparação dos dados para integração no Primavera.
+O objetivo funcional do módulo é apoiar o utilizador em todo o processo de tratamento documental de concursos públicos, desde a análise inicial do PDF até à preparação dos dados para integração no ERP.
 
 O módulo permite:
 
@@ -92,13 +92,13 @@ O módulo permite:
 
 - rever e completar lotes com artigos, marcas, modelos e descrições;
 
-- associar informação extraída a dados do catálogo/histórico Primavera;
+- associar informação extraída a dados do catálogo/histórico ERP;
 
-- preparar os dados finais para geração do Documento Primavera.
+- preparar os dados finais para geração do Documento ERP.
 
 ## 3. Fluxo Operacional
 
-O fluxo operacional do módulo **Concursos Públicos** apresenta, de forma resumida, o percurso dos dados desde o documento original até à geração do documento final no **Primavera**.
+O fluxo operacional do módulo **Concursos Públicos** apresenta, de forma resumida, o percurso dos dados desde o documento original até à geração do documento final no **ERP**.
 
 Nesta visão geral, o utilizador consegue perceber as principais fases do processo: análise do documento, extração dos dados, validação, gestão dos lotes e preparação final para integração no ERP.
 
@@ -116,14 +116,14 @@ Documento
   → Validação de campos e preços
   → Gestão de Lotes
   → Seleção de lotes completos
-  → Documento Primavera
-  → Gerar Primavera
+  → Documento ERP
+  → Gerar ERP
 
 ```
 
 ## 4. Funcionalidades
 
-O módulo reúne funcionalidades para analisar documentos, extrair informação estruturada, validar dados e preparar a integração final com o Primavera.
+O módulo reúne funcionalidades para analisar documentos, extrair informação estruturada, validar dados e preparar a integração final com o ERP.
 
 As principais capacidades estão organizadas por fase funcional do processo:
 
@@ -133,7 +133,7 @@ As principais capacidades estão organizadas por fase funcional do processo:
 | Extração | Assistente de Extração, identificação de fontes, tabela-base, alternativas por campo e tabela final. |
 | Revisão | Grelha editável, validação de campos obrigatórios, validação de quantidades, preços unitários e totais. |
 | Preparação | Gestão de Lotes, associação de artigos, validação de características e seleção de lotes completos. |
-| Integração | Preparação do Documento Primavera, geração, exportação para CSV/XLSX e apoio à revisão externa. |
+| Integração | Preparação do Documento ERP, geração, exportação para CSV/XLSX e apoio à revisão externa. |
 
 ## 5. Exemplos Práticos
 
@@ -149,7 +149,7 @@ As principais capacidades estão organizadas por fase funcional do processo:
 
 1. Completar lote.
 
-1. Gerar Documento Primavera.
+1. Gerar Documento ERP.
 
 ### 5.2 Concurso com preços inconsistentes
 
@@ -221,7 +221,7 @@ Neste separador destacam-se:
 
 ### 6.3 Separador Lotes
 
-O separador **Lotes** é a área onde o utilizador revê os lotes extraídos do documento e prepara a informação antes da geração final no **Primavera**.
+O separador **Lotes** é a área onde o utilizador revê os lotes extraídos do documento e prepara a informação antes da geração final no **ERP**.
 
 Neste espaço, é possível consultar a lista de lotes identificados, analisar o estado de cada lote, verificar preços e desvios, e abrir a janela de **Gestão do Lote** para completar a informação em detalhe.
 
@@ -245,17 +245,17 @@ Neste separador destacam-se:
 
 **Nota:** Esta secção apresenta apenas a visão geral do separador. A validação e edição detalhada dos lotes será explicada no capítulo de passo a passo.
 
-### 6.4 Separador Documento Primavera
+### 6.4 Separador Documento ERP
 
-O separador **Documento Primavera** é a área final de preparação antes da geração do documento no ERP.
+O separador **Documento ERP** é a área final de preparação antes da geração do documento no ERP.
 
-Neste separador, o utilizador pode rever as linhas consolidadas que serão enviadas para o **Primavera**, confirmar os dados documentais, validar a estrutura final e executar a geração do documento.
+Neste separador, o utilizador pode rever as linhas consolidadas que serão enviadas para o **ERP**, confirmar os dados documentais, validar a estrutura final e executar a geração do documento.
 
 A informação apresentada nesta fase resulta dos lotes previamente revistos e selecionados. Por isso, apenas os dados preparados e validados devem chegar a este separador.
 
-  ![Visão geral do separador Documento Primavera](screenshots/conc/geral/conc-geral-04-separador-documento-primavera.png)
+  ![Visão geral do separador Documento ERP](screenshots/conc/geral/conc-geral-04-separador-documento-erp.png)
 
-*Figura 5 — Visão geral do separador Documento Primavera antes da geração no ERP.*
+*Figura 5 — Visão geral do separador Documento ERP antes da geração no ERP.*
 
 Neste separador destacam-se:
 
@@ -267,9 +267,9 @@ Neste separador destacam-se:
 
 - **Ações manuais**, como adicionar ou remover linhas finais quando necessário;
 
-- **Botão Gerar Primavera**, usado para criar o documento final no ERP.
+- **Botão Gerar ERP**, usado para criar o documento final no ERP.
 
-**Nota:** Esta área deve ser usada apenas depois da revisão dos lotes. A geração no Primavera depende de linhas válidas e de configuração documental correta.
+**Nota:** Esta área deve ser usada apenas depois da revisão dos lotes. A geração no ERP depende de linhas válidas e de configuração documental correta.
 
 ## 7. Passo a Passo Detalhado
 
@@ -410,7 +410,7 @@ A tabela principal passa então a refletir todas as alterações efetuadas no As
 - revisão financeira;
 - correspondência ERP;
 - preparação documental final;
-- geração do documento Primavera.
+- geração do documento ERP.
 
 Esta etapa garante que toda a validação manual realizada no Assistente de Extração fica integrada no fluxo principal do processo documental.
 
@@ -428,11 +428,11 @@ Esta área permite acompanhar o estado dos lotes, verificar preços e desvios, g
 
 *Figura 15 — Área principal de preparação dos lotes antes da geração do documento final.*
 
-**Nota:** Esta etapa funciona como ponto de transição entre a extração dos dados e a preparação final para o Primavera.
+**Nota:** Esta etapa funciona como ponto de transição entre a extração dos dados e a preparação final para o ERP.
 
 ### 7.6 Gestão do lote e validação documental
 
-A Gestão do Lote é o fluxo operacional onde o utilizador transforma os dados extraídos do concurso em informação validada, associada a artigos ERP e pronta para Documento Primavera.
+A Gestão do Lote é o fluxo operacional onde o utilizador transforma os dados extraídos do concurso em informação validada, associada a artigos ERP e pronta para Documento ERP.
 
 O processo começa quando o utilizador abre um lote a partir da grelha principal, através do pico/ícone de edição do lote. A partir desse momento, o sistema apresenta o formulário de gestão com o resumo do lote, a descrição OCR, as linhas da prescrição, a pesquisa de artigos ERP, os artigos já associados e os controlos de gravação.
 
@@ -460,7 +460,7 @@ O fluxo real de trabalho é:
 
 1. Confirmar se o lote recebe o pico verde.
 
-1. Avançar apenas lotes validados para Documento Primavera.
+1. Avançar apenas lotes validados para Documento ERP.
 
 O lote pode ser gravado em qualquer estado, mas apenas fica validado quando todas as características obrigatórias estiverem corretamente associadas e validadas. Esta distinção é essencial: gravar preserva o trabalho; validar confirma que o lote está completo para integração.
 
@@ -549,7 +549,7 @@ O utilizador pode editar linhas, corrigir texto, adicionar características em f
 
 Depois de validar ou corrigir as características, o utilizador deve pesquisar e associar os artigos ERP correspondentes.
 
-A área “Artigos Atuais” permite consultar informação do ERP Primavera e comparar as características documentais com os artigos internos disponíveis.
+A área “Artigos Atuais” permite consultar informação do ERP ERP e comparar as características documentais com os artigos internos disponíveis.
 
 O sistema pode apresentar:
 - fornecedor;
@@ -565,7 +565,7 @@ Esta associação influencia diretamente o estado técnico do lote, o cálculo d
 
   ![Pesquisa e associação de artigos ERP](screenshots/conc/step/conc-step-13-6-6-erp-characteristics-association.png)
 
-**Figura 19 — Pesquisa e associação entre características documentais e artigos do ERP Primavera.**
+**Figura 19 — Pesquisa e associação entre características documentais e artigos do ERP ERP.**
 
 #### 7.6.6 Artigos associados ao lote
 
@@ -576,7 +576,7 @@ Esta tabela representa o conjunto de artigos que irão suportar a validação t�
 - apuramento do desvio financeiro;
 - validação das características;
 - estado final de correspondência;
-- preparação do Documento Primavera.
+- preparação do Documento ERP.
 
 O utilizador deve confirmar se todos os artigos necessários estão presentes, se as quantidades fazem sentido e se a associação corresponde efetivamente à descrição do concurso.
 
@@ -604,15 +604,15 @@ Contudo, se existir qualquer característica pendente, linha sem correspondênci
 Nessa situação:
 - o pico verde não aparece;
 - o lote continua pendente;
-- o lote não segue para Documento Primavera.
+- o lote não segue para Documento ERP.
 
 O lote pode ser gravado em qualquer estado, mas apenas fica validado quando todas as características obrigatórias estiverem corretamente associadas e validadas.
 
-Só os lotes totalmente validados recebem o pico verde na grelha principal. Apenas esses lotes ficam disponíveis para preparação e geração do Documento Primavera.
+Só os lotes totalmente validados recebem o pico verde na grelha principal. Apenas esses lotes ficam disponíveis para preparação e geração do Documento ERP.
 
   ![Gravar lote, persistência e validação final](screenshots/conc/step/conc-step-13-6-complete-lot-management.png)
 
-**Figura 20 — Fluxo de gravação do lote, persistência do progresso, regra do pico verde e disponibilidade para Documento Primavera.**
+**Figura 20 — Fluxo de gravação do lote, persistência do progresso, regra do pico verde e disponibilidade para Documento ERP.**
 
 #### 7.6.8 Visão geral consolidada da Gestão do Lote
 
@@ -628,7 +628,7 @@ A interface mantém sincronização entre:
 - gravação do progresso;
 - validação final do lote.
 
-Todas as alterações feitas no formulário são refletidas no estado do lote depois de gravadas. Ainda assim, apenas a validação completa das características e associações permite que o lote fique marcado com pico verde e avance para Documento Primavera.
+Todas as alterações feitas no formulário são refletidas no estado do lote depois de gravadas. Ainda assim, apenas a validação completa das características e associações permite que o lote fique marcado com pico verde e avance para Documento ERP.
 
   ![Gestão completa do lote](screenshots/conc/step/conc-step-13-6-complete-lot-management.png)
 
@@ -664,12 +664,12 @@ Os campos estão organizados conforme a fase em que são utilizados: extração 
 | Artigo | Indica o código interno do artigo associado. |
 | Estado | Indica se a característica está validada, pendente ou incompleta. |
 
-### 8.3 Campos do Documento Primavera
+### 8.3 Campos do Documento ERP
 
 | Campo | Função |
 | --- | --- |
 | Série | Define a série documental configurada para geração. |
-| Tipo documento | Define o tipo de documento a gerar no Primavera. |
+| Tipo documento | Define o tipo de documento a gerar no ERP. |
 | Nº documento | Número atribuído ou preparado para o documento final. |
 | Artigo | Código do artigo ERP associado à linha. |
 | Descrição | Texto final preparado para integração. |
@@ -706,11 +706,11 @@ As regras de validação garantem que os dados extraídos do documento estão co
 
 - Se existirem características pendentes, o lote não fica disponível para geração.
 
-- A seleção do lote para Documento Primavera só deve ficar ativa quando o lote estiver completo e validado.
+- A seleção do lote para Documento ERP só deve ficar ativa quando o lote estiver completo e validado.
 
-### 9.3 Validação do Documento Primavera
+### 9.3 Validação do Documento ERP
 
-- O Documento Primavera não pode ser gerado sem linhas válidas.
+- O Documento ERP não pode ser gerado sem linhas válidas.
 
 - Linhas com artigo exigem quantidade válida.
 
@@ -730,17 +730,17 @@ As regras de validação garantem que os dados extraídos do documento estão co
 | R2 | A melhor fonte sugerida pelo Assistente de Extração é uma proposta automática e deve ser validada pelo utilizador. |
 | R3 | A extração automática não substitui a revisão humana dos dados. |
 | R4 | A correção de preços deve preservar a coerência entre quantidade, preço unitário e total. |
-| R5 | A Gestão de Lotes é o ponto central de validação antes da preparação do Documento Primavera. |
+| R5 | A Gestão de Lotes é o ponto central de validação antes da preparação do Documento ERP. |
 | R6 | Gravar um lote não significa validar o lote. A gravação apenas preserva o progresso. |
 | R7 | Um lote só é considerado completo quando não existem características pendentes e as correspondências/artigos obrigatórios estão associados. |
-| R8 | Apenas lotes completos e selecionados podem avançar para o Documento Primavera. |
-| R9 | A geração no ERP depende de configuração Primavera válida, linhas finais corretas e ausência de erros bloqueantes. |
+| R8 | Apenas lotes completos e selecionados podem avançar para o Documento ERP. |
+| R9 | A geração no ERP depende de configuração ERP válida, linhas finais corretas e ausência de erros bloqueantes. |
 | R10 | A substituição de documento existente exige confirmação quando essa regra estiver configurada. |
 | R11 | Uma linha editada sem artigo não deve parecer já correspondida. Se não houver artigo associado, o campo de artigo/correspondência não deve ser preenchido por fallback automático da característica. |
 
-### 10.1 Confiança do histórico Primavera
+### 10.1 Confiança do histórico ERP
 
-A percentagem apresentada no histórico Primavera representa o grau de confiança da correspondência entre a descrição extraída do concurso atual e uma descrição encontrada em documentos anteriores no Primavera.
+A percentagem apresentada no histórico ERP representa o grau de confiança da correspondência entre a descrição extraída do concurso atual e uma descrição encontrada em documentos anteriores no ERP.
 
 Esta percentagem não significa que essa percentagem exata de palavras seja igual. Também não representa uma garantia absoluta de que o artigo é o mesmo. Trata-se de uma pontuação calculada pelo sistema com base em vários sinais técnicos.
 
@@ -793,7 +793,7 @@ Durante o tratamento documental, o módulo executa vários processos automático
 | Sincronização Assistente/Documento | Aplica a tabela construída no Assistente à área principal do Documento. |
 | Validação de coerência | Verifica campos obrigatórios, quantidades, preços e totais antes de avançar. |
 | Gestão de lotes | Atualiza estados, características, correspondências e artigos associados. |
-| Preparação do Documento Primavera | Consolida apenas as linhas válidas e preparadas para integração. |
+| Preparação do Documento ERP | Consolida apenas as linhas válidas e preparadas para integração. |
 | Consulta de número documental | Obtém ou atualiza o próximo número do documento quando configurado. |
 | Registo de operação | Guarda mensagens e resultados relevantes no log do processo. |
 
@@ -811,12 +811,12 @@ As mensagens de erro e validação ajudam o utilizador a corrigir problemas ante
 | Inconsistência de preços | O total não coincide com `Qtd. x Preço Un.`. | Rever manualmente ou aplicar a regra de correção sugerida. |
 | Lote incompleto | Existem características pendentes ou artigos obrigatórios não associados. | Abrir a Gestão de Lotes e completar as correspondências. |
 | Nenhum lote completo selecionado | O utilizador tentou preparar o documento sem lotes válidos selecionados. | Selecionar apenas lotes completos e validados. |
-| Sem linhas válidas para gerar | O Documento Primavera ainda não possui linhas finais utilizáveis. | Preparar novamente o documento ou rever os lotes selecionados. |
-| Número do documento não determinado | Série, tipo de documento ou numeração não foram obtidos corretamente. | Validar configuração documental e ligação ao Primavera. |
-| Documento já existente | O número documental já existe no Primavera. | Confirmar substituição apenas se for intencional. |
+| Sem linhas válidas para gerar | O Documento ERP ainda não possui linhas finais utilizáveis. | Preparar novamente o documento ou rever os lotes selecionados. |
+| Número do documento não determinado | Série, tipo de documento ou numeração não foram obtidos corretamente. | Validar configuração documental e ligação ao ERP. |
+| Documento já existente | O número documental já existe no ERP. | Confirmar substituição apenas se for intencional. |
 | Geração bloqueada por validação | Foram encontrados erros antes da gravação final. | Corrigir os erros listados e voltar a gerar. |
-| Sem ligação Primavera | Problema de ligação, ODBC, SQL ou credenciais. | Executar diagnóstico e contactar suporte. |
-| Falha ao criar documento no Primavera | O ERP rejeitou a criação ou ocorreu erro de integração. | Consultar o log e corrigir a causa indicada. |
+| Sem ligação ERP | Problema de ligação, ODBC, SQL ou credenciais. | Executar diagnóstico e contactar suporte. |
+| Falha ao criar documento no ERP | O ERP rejeitou a criação ou ocorreu erro de integração. | Consultar o log e corrigir a causa indicada. |
 
 ## 13. Notificações
 
@@ -826,11 +826,11 @@ O módulo apresenta notificações para orientar o utilizador durante o processo
 | --- | --- | --- |
 | Estado em curso | A analisar o PDF e a sugerir a melhor fonte. | Aguardar a conclusão do processamento. |
 | Informação | Lotes carregados para revisão. | Prosseguir para validação ou Gestão de Lotes. |
-| Sucesso | Documento Primavera criado com sucesso. | Confirmar o número gerado e consultar o documento no ERP. |
+| Sucesso | Documento ERP criado com sucesso. | Confirmar o número gerado e consultar o documento no ERP. |
 | Aviso | Seleciona pelo menos um lote completo. | Completar e selecionar os lotes válidos. |
 | Validação | Existem campos obrigatórios em falta. | Corrigir os campos indicados antes de avançar. |
 | Confirmação | O documento já existe. Queres substituir? | Confirmar apenas se pretende substituir o documento existente. |
-| Erro | Falha ao criar documento no Primavera. | Ver o log, corrigir a causa e repetir a operação. |
+| Erro | Falha ao criar documento no ERP. | Ver o log, corrigir a causa e repetir a operação. |
 | Log | Registo técnico da geração ou falha de integração. | Usar para diagnóstico ou suporte técnico. |
 
 ## 14. Boas Práticas
@@ -881,8 +881,8 @@ Sim, quando deteta inconsistência e o utilizador escolhe a regra de correção.
 | --- | --- |
 | Lupa não devolve itens | Validar PDF, OCR e Assistente. |
 | Botão de geração bloqueado | Confirmar lotes selecionados e completos. |
-| Primavera não responde | Validar ligação, ODBC e credenciais. |
+| ERP não responde | Validar ligação, ODBC e credenciais. |
 | Tabela final não reflete alterações | Reconstruir/aplicar tabela final e rever seleção. |
 | Documento duplicado | Confirmar substituição ou alterar número. |
 
-**Prints sugeridos:** `docs/screenshots/conc/step/conc-step-13-4-extraction-assistant-overview.png`, `docs/screenshots/conc/step/conc-step-04-lot-preparation-overview.png`, `docs/screenshots/conc/geral/conc-geral-04-separador-documento-primavera.png`.
+**Prints sugeridos:** `docs/screenshots/conc/step/conc-step-13-4-extraction-assistant-overview.png`, `docs/screenshots/conc/step/conc-step-04-lot-preparation-overview.png`, `docs/screenshots/conc/geral/conc-geral-04-separador-documento-erp.png`.

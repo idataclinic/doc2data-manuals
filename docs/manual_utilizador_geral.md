@@ -56,7 +56,7 @@
 
 ### 2.1 Objetivo da aplicação
 
-O Doc2Data é uma plataforma desktop para captura documental, extração assistida por OCR, validação humana, estruturação de dados e preparação/geração de documentos no Primavera ERP. O sistema foi desenhado para reduzir transcrição manual, aumentar consistência operacional e criar uma camada controlada entre documentos recebidos e dados empresariais.
+O Doc2Data é uma plataforma desktop para captura documental, extração assistida por OCR, validação humana, estruturação de dados e preparação/geração de documentos no ERP ERP. O sistema foi desenhado para reduzir transcrição manual, aumentar consistência operacional e criar uma camada controlada entre documentos recebidos e dados empresariais.
 
 ### 2.2 Finalidade do sistema
 
@@ -80,7 +80,7 @@ Documento de origem
   -> Extração/OCR
   -> Grelha editável
   -> Validação
-  -> Correspondência Primavera
+  -> Correspondência ERP
   -> Documento final
   -> Exportação ou gravação ERP
 
@@ -98,7 +98,7 @@ O Doc2Data funciona por módulos especializados, mas partilha uma base comum de 
 | Módulos funcionais | `presc`, `conc`, `relat` e plataforma `doc2data`. |
 | Core | Configuração, exportação, preview, segurança e integração. |
 | OCR/parsing | Leitura de PDF, texto embutido, OCR cloud/local quando configurado. |
-| Integração ERP | Conector Primavera ou fallback sem ERP. |
+| Integração ERP | Conector ERP ou fallback sem ERP. |
 | Runtime cliente | Configuração real, logs, temporários e outputs. |
 
 ### 3.2 Organização dos módulos
@@ -108,7 +108,7 @@ O Doc2Data funciona por módulos especializados, mas partilha uma base comum de 
 | Plataforma Doc2Data | `doc2data` | Entrada, dashboard, navegação, branding, suporte e acesso aos módulos. |
 | Prescrições | `presc` | Extração e validação de prescrições. |
 | Concursos Públicos | `conc` | Extração de lotes, subitens, quantidades e preços. |
-| Relatórios de Avaliação | `relat` | Relatório + OrderForm + integração Primavera. |
+| Relatórios de Avaliação | `relat` | Relatório + OrderForm + integração ERP. |
 
 ### 3.3 Dependências internas
 
@@ -116,7 +116,7 @@ O Doc2Data funciona por módulos especializados, mas partilha uma base comum de 
 
 - `ExportService` exporta grelhas para CSV/XLSX.
 
-- `PrimaveraService` consulta catálogo, histórico, números documentais e cria documentos.
+- `ERPService` consulta catálogo, histórico, números documentais e cria documentos.
 
 - `NullIntegrationService` é usado quando não existe ERP configurado.
 
@@ -131,8 +131,8 @@ O Doc2Data funciona por módulos especializados, mas partilha uma base comum de 
 | Captura | Abertura de PDF/imagem e renderização no preview. |
 | Extração | Parsing de texto, OCR e normalização para grelha. |
 | Validação | Campos obrigatórios, quantidades, preços e consistência. |
-| Correspondência | Pesquisa de artigos, histórico, marcas, modelos e PVP2 no Primavera. |
-| Geração | Criação ou preparação de documento Primavera. |
+| Correspondência | Pesquisa de artigos, histórico, marcas, modelos e PVP2 no ERP. |
+| Geração | Criação ou preparação de documento ERP. |
 | Suporte | Diagnóstico, logs e validação de ambiente. |
 
 ## 4. Requisitos do Sistema
@@ -145,7 +145,7 @@ O Doc2Data funciona por módulos especializados, mas partilha uma base comum de 
 | CPU | Dual-core ou superior |
 | Memória | 8 GB RAM recomendados |
 | Disco | 1 GB livre mínimo |
-| Rede | Acesso ao SQL Server/Primavera e Google APIs quando OCR cloud ativo |
+| Rede | Acesso ao SQL Server/ERP e Google APIs quando OCR cloud ativo |
 | Permissões | Execução da aplicação e escrita no runtime |
 
 ### 4.2 Compatibilidade
@@ -154,7 +154,7 @@ O pacote atual é distribuído como `Doc2Data.exe` para Windows. Não existe ver
 
 ### 4.3 Navegadores suportados
 
-A aplicação não depende de navegador para operar. Navegadores podem ser usados apenas para documentação, suporte remoto, OneDrive/SharePoint ou serviços cloud.
+A aplicação não depende de navegador para operar. Navegadores podem ser usados apenas para documentação, suporte remoto, OneDrive/plataforma documental ou serviços cloud.
 
 ### 4.4 Permissões necessárias
 
@@ -162,8 +162,8 @@ A aplicação não depende de navegador para operar. Navegadores podem ser usado
 | --- | --- |
 | `C:\Apps\iDataClinic\Doc2Data` | Aplicação, `_internal`, assets, docs e instaladores. |
 | `C:\ProgramData\iDataClinic\Doc2Data` | Runtime instalado, config, logs, output e temporários. |
-| Credential Manager | Credenciais Primavera, quando configuradas. |
-| SQL Server/ODBC | Consultas e criação de documentos Primavera. |
+| Credential Manager | Credenciais ERP, quando configuradas. |
+| SQL Server/ODBC | Consultas e criação de documentos ERP. |
 | Google Cloud Vision | OCR cloud, quando aplicável. |
 
 ## 5. Acesso e Segurança
@@ -180,7 +180,7 @@ A versão atual não implementa login interno de utilizador dentro da aplicaçã
 
 - configuração de módulos ativos;
 
-- permissões do Primavera/SQL Server.
+- permissões do ERP/SQL Server.
 
 ### 5.2 Recuperação de senha
 
@@ -201,7 +201,7 @@ Não existe recuperação de senha aplicacional. Palavras-passe e credenciais ex
 | --- | --- | --- | --- | --- |
 | Abrir documentos | Sim | Sim | Sim | Sim |
 | Editar grelhas | Sim | Sim | Sim | Sim |
-| Gerar Primavera | Conforme permissões ERP | Sim | Sim | Conforme suporte |
+| Gerar ERP | Conforme permissões ERP | Sim | Sim | Conforme suporte |
 | Alterar config | Não | Não | Sim | Sim, se autorizado |
 | Gerir credenciais | Não | Não | Sim | Sim, se autorizado |
 | Atualizar aplicação | Não | Não | Sim | Sim |
@@ -231,8 +231,8 @@ O dashboard inicial apresenta a plataforma e os módulos disponíveis. A navega�
 | Preview | Mostra o documento e permite validação visual. |
 | Grelha de itens | Tabela editável com dados extraídos. |
 | Painel de detalhe | Campos auxiliares para edição da linha. |
-| Correspondência | Sugestões Primavera por histórico, com catálogo apenas como apoio manual quando aplicável. |
-| Documento Primavera | Grelha final antes da geração. |
+| Correspondência | Sugestões ERP por histórico, com catálogo apenas como apoio manual quando aplicável. |
+| Documento ERP | Grelha final antes da geração. |
 | Estado/log | Mensagens, avisos e resultado de operações. |
 
 ### 6.3 Fluxo geral da interface
@@ -256,7 +256,7 @@ Centraliza abertura, navegação, branding, acesso aos módulos, documentação 
 
 ### 7.2 Módulo `conc`
 
-Trata concursos públicos, lotes, subitens, quantidades, preços e preparação de documentos Primavera. Manual dedicado: `docs/Manuals/manual_utilizador_conc.md`.
+Trata concursos públicos, lotes, subitens, quantidades, preços e preparação de documentos ERP. Manual dedicado: `docs/Manuals/manual_utilizador_conc.md`.
 
 ### 7.3 Módulo `relat`
 
@@ -264,7 +264,7 @@ Trata relatórios de avaliação e OrderForms, extraindo artigos, PVP2, marca e 
 
 ### 7.4 Módulo `presc`
 
-Trata prescrições, extração de produtos, correspondência histórica Primavera e geração de documentos. No módulo Prescrições, a sugestão automática compara a Descrição Específica atual com descrições específicas de documentos Primavera já feitos. O código ISO é complementar e o catálogo não é fallback automático. Manual dedicado: `docs/Manuals/manual_utilizador_presc.md`.
+Trata prescrições, extração de produtos, correspondência histórica ERP e geração de documentos. No módulo Prescrições, a sugestão automática compara a Descrição Específica atual com descrições específicas de documentos ERP já feitos. O código ISO é complementar e o catálogo não é fallback automático. Manual dedicado: `docs/Manuals/manual_utilizador_presc.md`.
 
 ## 8. Regras de Negócio Globais
 
@@ -280,7 +280,7 @@ Trata prescrições, extração de produtos, correspondência histórica Primave
 
 - `modulos_ativos` deve ser lista válida.
 
-- Quando o ERP é Primavera, devem existir connection string e queries documentais.
+- Quando o ERP é ERP, devem existir connection string e queries documentais.
 
 ### 8.2 Regras automáticas
 
@@ -288,14 +288,14 @@ Trata prescrições, extração de produtos, correspondência histórica Primave
 | --- | --- |
 | Resolução de runtime | Em executável, usa `C:\ProgramData\iDataClinic\Doc2Data`. |
 | Bootstrap de config | Copia configuração base quando runtime ainda não tem config. |
-| Próximo número | Consulta Primavera para preencher número documental. |
+| Próximo número | Consulta ERP para preencher número documental. |
 | Redação de segredos | Remove `pwd`, `password`, `uid`, `user id` de mensagens sensíveis. |
-| Fallback ERP | Usa conector nulo quando Primavera não está configurado. |
+| Fallback ERP | Usa conector nulo quando ERP não está configurado. |
 | Exportação | CSV/XLSX a partir das grelhas de dados. |
 
 #### Normalização uniforme de preços
 
-Os valores monetários são normalizados por uma regra central antes de serem usados em totais, validações ou gravação no Primavera. Esta regra evita interpretações erradas quando o valor vem com símbolo de euro, espaços, ponto de milhar ou vírgula decimal.
+Os valores monetários são normalizados por uma regra central antes de serem usados em totais, validações ou gravação no ERP. Esta regra evita interpretações erradas quando o valor vem com símbolo de euro, espaços, ponto de milhar ou vírgula decimal.
 
 Exemplos tratados como o mesmo valor numérico:
 
@@ -310,11 +310,11 @@ Exemplos tratados como o mesmo valor numérico:
 
 Quando existem ponto e vírgula no mesmo valor, o último separador é tratado como decimal e o outro como separador de milhar. Quando existe apenas vírgula, a vírgula é tratada como decimal. Quando existe apenas ponto, o sistema distingue entre ponto decimal e padrão de milhares.
 
-Todos os módulos devem usar esta mesma regra para campos de preço, PVP2, totais, validação `Qtd. x Preço Un. = Total` e gravação Primavera. Os valores apresentados e gravados devem ficar com duas casas decimais.
+Todos os módulos devem usar esta mesma regra para campos de preço, PVP2, totais, validação `Qtd. x Preço Un. = Total` e gravação ERP. Os valores apresentados e gravados devem ficar com duas casas decimais.
 
-#### Confiança do histórico Primavera
+#### Confiança do histórico ERP
 
-A percentagem apresentada no histórico Primavera representa o grau de confiança da correspondência entre a descrição extraída do documento atual e uma descrição encontrada em documentos anteriores no Primavera.
+A percentagem apresentada no histórico ERP representa o grau de confiança da correspondência entre a descrição extraída do documento atual e uma descrição encontrada em documentos anteriores no ERP.
 
 Esta percentagem não significa que essa percentagem exata de palavras seja igual. Também não representa uma garantia absoluta de que o artigo é o mesmo. Trata-se de uma pontuação calculada pelo sistema com base em vários sinais técnicos.
 
@@ -377,7 +377,7 @@ A lógica de confiança adapta-se aos campos disponíveis em cada módulo.
 
 Nos Relatórios, marca e modelo não são bloqueios absolutos, mas têm muito peso quando existem. Marca diferente reduz bastante a confiança; modelo parecido pode manter algum score; artigos iguais, em falta e extra são contados por sugestão histórica, sem herdar contagens de outra sugestão. A marca/modelo selecionados no topo do módulo são os valores usados para trabalhar a integração e a procura histórica.
 
-Quando os artigos não têm características no Primavera, o campo de características fica sem texto técnico automático e o sistema pode mostrar a indicação `Artigos sem características no Primavera`. A descrição completa vinda do histórico continua disponível para consulta e só deve ser usada quando o utilizador escolher explicitamente usar a descrição do histórico.
+Quando os artigos não têm características no ERP, o campo de características fica sem texto técnico automático e o sistema pode mostrar a indicação `Artigos sem características no ERP`. A descrição completa vinda do histórico continua disponível para consulta e só deve ser usada quando o utilizador escolher explicitamente usar a descrição do histórico.
 
 Exemplo:
 
@@ -412,7 +412,7 @@ Frase curta para apoio ao utilizador: a percentagem não mede apenas palavras ig
 
 | Módulo | Sequência correta |
 | --- | --- |
-| Prescrições | Importar documento -> Rever -> Correspondência histórica -> Documento Primavera -> Gerar |
+| Prescrições | Importar documento -> Rever -> Correspondência histórica -> Documento ERP -> Gerar |
 | Concursos | Lupa -> Assistente/Itens -> Validar preço -> Gestão de Lotes -> Gerar |
 | Relatórios | Importar relatório -> Abrir OrderForm -> Extrair -> Integrar -> Gerar |
 
@@ -434,7 +434,7 @@ Frase curta para apoio ao utilizador: a percentagem não mede apenas palavras ig
 
 1. Validar campos obrigatórios.
 
-1. Consultar Primavera, quando aplicável.
+1. Consultar ERP, quando aplicável.
 
 1. Preparar documento final.
 
@@ -450,7 +450,7 @@ Frase curta para apoio ao utilizador: a percentagem não mede apenas palavras ig
 | --- | --- |
 | PDF digitalizado | Confirmar OCR e qualidade do scan. |
 | Dados incompletos | Corrigir manualmente antes de integrar. |
-| Sem Primavera | Exportar ou preparar sem gravação automática. |
+| Sem ERP | Exportar ou preparar sem gravação automática. |
 | Atualização cliente | Usar `atualizar_cliente_especial.ps1`. |
 | Erro técnico | Executar diagnóstico e enviar log/print ao suporte. |
 
@@ -470,7 +470,7 @@ Logs e relatórios de diagnóstico servem para suporte e auditoria operacional. 
 
 ### 10.3 Rastreabilidade
 
-O sistema preserva mensagens de estado, logs de atualização e relatórios de diagnóstico. A correspondência Primavera pode registar auditoria de tokens/candidatos para explicar sugestões.
+O sistema preserva mensagens de estado, logs de atualização e relatórios de diagnóstico. A correspondência ERP pode registar auditoria de tokens/candidatos para explicar sugestões.
 
 ## 11. FAQ
 
@@ -482,9 +482,9 @@ Não. O sistema automatiza extração e sugestões, mas a validação humana é 
 
 Sim, se o PDF tiver texto pesquisável. PDFs digitalizados podem exigir OCR.
 
-### O sistema grava sempre no Primavera?
+### O sistema grava sempre no ERP?
 
-Não. Só grava quando o conector Primavera está configurado, a criação automática está ativa e as validações passam.
+Não. Só grava quando o conector ERP está configurado, a criação automática está ativa e as validações passam.
 
 ### Onde ficam as configurações reais?
 
@@ -496,7 +496,7 @@ Na instalação/runtime do cliente, normalmente em `C:\ProgramData\iDataClinic\D
 | --- | --- | --- |
 | Aplicação não abre | `_internal` ou `Doc2Data.exe` em falta. | Reinstalar/atualizar pacote. |
 | Configuração inválida | `cliente.json` ausente ou incoerente. | Validar config com administrador. |
-| Sem ligação Primavera | ODBC/SQL/credenciais. | Executar diagnóstico funcional. |
+| Sem ligação ERP | ODBC/SQL/credenciais. | Executar diagnóstico funcional. |
 | OCR indisponível | Credenciais/API/rede. | Validar Google Vision e credenciais. |
 | Documento não gera | Validação bloqueou linhas. | Corrigir campos indicados. |
 
@@ -514,7 +514,7 @@ iDataClinic - Suporte Doc2Data
 | --- | --- |
 | OCR | Reconhecimento ótico de caracteres. |
 | Runtime | Pasta operacional com config/logs/output do cliente. |
-| Primavera | ERP integrado para catálogo, histórico e documentos. |
+| ERP | ERP integrado para catálogo, histórico e documentos. |
 | AVR | Tipo documental configurado para geração. |
 | Série | Série documental do ERP. |
 | Mapping | Tradução entre campos internos e labels do cliente. |
@@ -532,7 +532,7 @@ Início
   -> Documento de origem
   -> Extração/OCR
   -> Validação humana
-  -> Integração Primavera
+  -> Integração ERP
   -> Documento final
   -> Fim
 
@@ -549,4 +549,4 @@ Início
 
 ### 14.3 Diagramas disponíveis
 
-Consultar `docs/diagrams/` para arquitetura, fluxo de configuração, processamento documental, integração Primavera e pipeline de distribuição.
+Consultar `docs/diagrams/` para arquitetura, fluxo de configuração, processamento documental, integração ERP e pipeline de distribuição.
